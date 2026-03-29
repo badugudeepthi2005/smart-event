@@ -33,6 +33,9 @@ function Navbar() {
         >
           Logout
         </button>
+        <button onClick={() => window.location.href="/my-events"}>
+  My Events
+</button>
       </div>
     </div>
   );

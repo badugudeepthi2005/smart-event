@@ -14,8 +14,11 @@ const userSchema = new mongoose.Schema({
   department: String,
   year: String,
 
-  // ✅ NEW FIELD
-  rollNumber: String
+  // ✅ EXISTING
+  rollNumber: String,
+
+  // ✅ ADDED (only this line)
+  phone: String
 });
 
 module.exports = mongoose.model("User", userSchema);

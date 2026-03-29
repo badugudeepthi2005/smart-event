@@ -57,8 +57,31 @@ router.post("/:id/register", verifyToken, async (req, res) => {
       return res.status(404).json({ message: "Event Not Found" });
     }
 
+    // ✅ FINAL STRICT LOGIC
+    // Allow college-wide events
+    if (event.category === "college") {
+      // allowed
+    }
+
+    // Allow ONLY same department
+    else if (event.category === "department") {
+      if (event.department !== req.user.department) {
+        return res.status(403).json({
+          message: "You can only register for your own department events"
+        });
+      }
+    }
+
+    // ❌ Block anything unexpected (safety)
+    else {
+      return res.status(403).json({
+        message: "Invalid event category"
+      });
+    }
+
+
     // Prevent duplicate registration
-    if (event.registeredStudents.includes(req.user.id)) {
+    if (event.registeredStudents.includes(req.user._id.toString())) {
       return res.status(400).json({ message: "Already Registered" });
     }
 
@@ -67,7 +90,7 @@ router.post("/:id/register", verifyToken, async (req, res) => {
       return res.status(400).json({ message: "Event Full" });
     }
 
-    event.registeredStudents.push(req.user.id);
+    event.registeredStudents.push(req.user._id);
     await event.save();
 
     res.json({ message: "Successfully Registered for Event" });
@@ -96,6 +119,22 @@ router.get("/:id/students", verifyToken, async (req, res) => {
     }
 
     res.json(event.registeredStudents);
+
+  } catch (error) {
+    res.status(500).json({ message: "Server Error" });
+  }
+});
+// ===============================
+// Get My Registered Events
+// ===============================
+router.get("/my-events", verifyToken, async (req, res) => {
+  try {
+
+    const events = await Event.find({
+      registeredStudents: req.user._id.toString()
+    });
+
+    res.json(events);
 
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
@@ -145,6 +184,5 @@ router.delete("/:id", verifyToken, async (req, res) => {
     res.status(500).json({ message: "Server Error" });
   }
 });
-
 
 module.exports = router;

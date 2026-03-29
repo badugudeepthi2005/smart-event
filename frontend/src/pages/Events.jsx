@@ -145,9 +145,23 @@ function Events() {
                   <p><b>Dept:</b> {e.department}</p>
                 )}
 
-                <button onClick={()=>handleRegister(e._id)}>
-                  Register
-                </button>
+                {(() => {
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  const canRegister =
+    e.category === "college" ||
+    (e.category === "department" &&
+      e.department?.trim().toLowerCase() ===
+      user?.department?.trim().toLowerCase());
+
+  return (
+    <button
+  onClick={() => handleRegister(e._id)}
+>
+  Register
+</button>
+  );
+})()}
 
               </div>
 

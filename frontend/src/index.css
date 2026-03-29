@@ -51,7 +51,30 @@ body {
   padding: 20px;
   position: fixed;
 }
+.dept-list::-webkit-scrollbar {
+  width: 5px;
+}
 
+.dept-list::-webkit-scrollbar-thumb {
+  background: #1eb8b2;
+  border-radius: 10px;
+}
+.dept-list {
+  max-height: 200px;   /* adjust if needed */
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.departments-list {
+  max-height: 300px;   /* adjust based on your layout */
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.sidebar {
+  height: 100vh;
+  overflow-y: auto;
+}
 .sidebar button {
   width: 100%;
   padding: 10px;
@@ -81,12 +104,10 @@ body {
 
 /* CARD */
 .event-card {
-  background: #ffffff;
-  color: #111; /* ✅ FIX: dark text */
+  background: white;
   border-radius: 12px;
   overflow: hidden;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
 /* IMAGE */
@@ -99,7 +120,9 @@ body {
 
 /* CONTENT */
 .event-body {
-  padding: 20px;
+  background: white;
+  color: black;
+  padding: 15px;
 }
 
 .event-body h3 {
@@ -572,4 +595,34 @@ body {
   color: white;
   border: none;
   cursor: pointer;
+}
+/* Grid Layout */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Card polish */
+.event-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  transition: 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Button style */
+.event-card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  color: white;
+  border-radius: 6px;
+  margin-top: 10px;
 }

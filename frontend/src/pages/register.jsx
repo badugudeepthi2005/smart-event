@@ -7,7 +7,9 @@ function Register() {
     email: "",
     password: "",
     rollNumber: "",
-    department: "CSE"
+    department: "CSE",
+    year: "1",
+    phone: ""
   });
 
   const handleRegister = async () => {
@@ -36,6 +38,10 @@ function Register() {
         <input placeholder="Roll Number"
           onChange={(e)=>setForm({...form,rollNumber:e.target.value})}/>
 
+        {/* NEW: Phone Number */}
+        <input placeholder="Phone Number"
+          onChange={(e)=>setForm({...form,phone:e.target.value})}/>
+
         <select onChange={(e)=>setForm({...form,department:e.target.value})}>
           <option>CSE</option>
           <option>IT</option>
@@ -45,6 +51,14 @@ function Register() {
           <option>ECE</option>
           <option>MECH</option>
           <option>CIVIL</option>
+        </select>
+
+        {/* NEW: Year of Study */}
+        <select onChange={(e)=>setForm({...form,year:e.target.value})}>
+          <option value="1">1st Year</option>
+          <option value="2">2nd Year</option>
+          <option value="3">3rd Year</option>
+          <option value="4">4th Year</option>
         </select>
 
         <input type="password" placeholder="Password"

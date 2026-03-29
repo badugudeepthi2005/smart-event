@@ -4,6 +4,9 @@ import Register from "./pages/register";
 import Events from "./pages/events";
 import Admin from "./pages/Admin";
 import Navbar from "./components/Navbar";
+import MyEvents from "./pages/MyEvents";
+
+
 
 function Layout() {
   const location = useLocation(); // ✅ FIX
@@ -22,6 +25,7 @@ function Layout() {
         <Route path="/register" element={<Register />} />
         <Route path="/events" element={<Events />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/my-events" element={<MyEvents />} />
       </Routes>
     </>
   );
